@@ -2,6 +2,77 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --amber-glow: rgba(245, 158, 11, 0.14);
+}
+
 html {
   scroll-behavior: smooth;
+}
+
+/* Hide default scrollbar — ScrollRail replaces it visually */
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  background-color: #0a0a0a;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, var(--amber-glow), transparent),
+    radial-gradient(1px 1px at 20% 30%, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(1px 1px at 70% 20%, rgba(255, 255, 255, 0.25), transparent),
+    radial-gradient(1px 1px at 40% 70%, rgba(255, 255, 255, 0.2), transparent),
+    radial-gradient(1.5px 1.5px at 85% 60%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1px 1px at 10% 80%, rgba(255, 255, 255, 0.2), transparent),
+    radial-gradient(1px 1px at 55% 45%, rgba(255, 255, 255, 0.15), transparent);
+  background-attachment: fixed;
+}
+
+@layer utilities {
+  .section-rule {
+    @apply h-px w-16 bg-gradient-to-r from-amber-500 to-transparent;
+  }
+
+  .fade-up {
+    animation: fade-up 0.7s ease-out both;
+  }
+
+  .orbit-spin {
+    animation: orbit-spin 28s linear infinite;
+  }
+
+  .pulse-soft {
+    animation: pulse-soft 3.5s ease-in-out infinite;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
 }

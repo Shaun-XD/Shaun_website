@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
+import { Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
+import ScrollRail from "@/components/ScrollRail";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-display",
+});
 
 export const metadata: Metadata = {
   title: "Shourya Kataria | Portfolio",
@@ -14,9 +21,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="bg-neutral-950 text-white antialiased">
+    <html lang="en" className={spaceGrotesk.variable}>
+      <body className="bg-neutral-950 font-[family-name:var(--font-display)] text-white antialiased">
         <Nav />
+        <ScrollRail />
         <main>{children}</main>
       </body>
     </html>
